@@ -5,7 +5,7 @@
 	"scripts": {
 		"dev": "vite",
 		"cms": "bark dev --content src/content",
-		"build": "vite build && bark build --base /admin --out dist/admin",
+		"build": "vite build && bark build --base /admin --out dist/admin --content src/content",
 		"check": "bark check --content src/content",
 		"preview": "vite preview"
 	},
