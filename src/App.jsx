@@ -14,7 +14,11 @@ export default function App() {
 			{posts.map((p) => (
 				<article key={p.slug}>
 					<h3>{p.title}</h3>
-					<time>{String(p.date)}</time>
+					<p>
+						<time>{String(p.date)}</time>
+						{p.game && <> · {p.game}</>}
+						{p.platforms?.length > 0 && <> · {p.platforms.join(', ')}</>}
+					</p>
 					<div dangerouslySetInnerHTML={{ __html: p.html }} />
 				</article>
 			))}
