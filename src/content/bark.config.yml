@@ -1,10 +1,12 @@
+site:
+  live_reload: true
 # The contract between this site and Bark. Edit here or in Bark → Settings.
 media:
   folder: public/media
   url: /media
 
 lists:
-  platforms: [Steam, itch.io, Switch, Android, iOS]
+  platforms: [ Steam, itch.io, Switch, Android, iOS ]
 
 collections:
   - name: posts
@@ -13,7 +15,7 @@ collections:
     fields:
       - { name: title, label: Title, type: string, required: true }
       - { name: date, label: Date, type: date, required: true }
-      - { name: game, label: Game, type: select, options: [Dimenshaper, Hexactly] }
+      - { name: game, label: Game, type: select, options: [ Dimenshaper, Hexactly ] }
       - { name: platforms, label: Platforms, type: select, options: platforms, multiple: true }
       - { name: draft, label: Draft, type: boolean }
       - { name: body, label: Body, type: markdown }
