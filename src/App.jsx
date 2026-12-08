@@ -3,40 +3,78 @@ import { posts, characters } from './content.js';
 // Deployed, Bark answers /admin on this same site. Locally it's its own server (npm run cms).
 const BARK_URL = import.meta.env.DEV ? 'http://localhost:5173' : '/admin';
 
-const page = { fontFamily: 'Georgia, serif', maxWidth: '40rem', margin: '3rem auto', padding: '0 1rem' };
-
+// Layout "A · Harbour Press": editorial, black and white in Lora, like Bark itself.
 export default function App() {
+	const [latest] = posts;
 	return (
-		<main style={page}>
-			<h1>Barkhalla Studios</h1>
+		<div className="page">
+			<header className="masthead">
+				<a className="brand" href="/">
+					Barkhalla Studios
+				</a>
+				<nav aria-label="Site">
+					<a href="#news">News</a>
+					<a href="#characters">Characters</a>
+					<a href={BARK_URL}>Edit in Bark</a>
+				</nav>
+			</header>
 
-			<h2>News</h2>
-			{posts.map((p) => (
-				<article key={p.slug}>
-					<h3>{p.title}</h3>
-					<p>
-						<time>{String(p.date)}</time>
-						{p.game && <> · {p.game}</>}
-						{p.platforms?.length > 0 && <> · {p.platforms.join(', ')}</>}
-					</p>
-					<div dangerouslySetInnerHTML={{ __html: p.html }} />
-				</article>
-			))}
+			<main>
+				{latest && (
+					<section className="lead" aria-labelledby="lead-title">
+						<p className="kicker">
+							Latest · <time>{String(latest.date)}</time>
+							{latest.game && <> · {latest.game}</>}
+						</p>
+						<h1 id="lead-title">{latest.title}</h1>
+						<div className="lead-foot">
+							<div className="lead-body" dangerouslySetInnerHTML={{ __html: latest.html }} />
+							{latest.platforms?.length > 0 && <p className="meta">On {latest.platforms.join(' · ')}</p>}
+						</div>
+					</section>
+				)}
 
-			<h2>Characters</h2>
-			{characters.map((c) => (
-				<section key={c.slug}>
-					<h3>
-						{c.title} {c.role && <small>— {c.role}</small>}
-					</h3>
-					{c.image && <img src={c.image} alt={c.title} width="128" height="128" style={{ imageRendering: 'pixelated' }} />}
-					<div dangerouslySetInnerHTML={{ __html: c.html }} />
-				</section>
-			))}
+				<div className="columns">
+					<section id="news" className="news" aria-labelledby="news-title">
+						<h2 id="news-title" className="label">
+							News
+						</h2>
+						{posts.map((p) => (
+							<article key={p.slug} className="post">
+								<time>{String(p.date)}</time>
+								<div>
+									<h3>{p.title}</h3>
+									<div className="body" dangerouslySetInnerHTML={{ __html: p.html }} />
+									{(p.game || p.platforms?.length > 0) && (
+										<p className="meta">{[p.game, p.platforms?.join(', ')].filter(Boolean).join(' · ')}</p>
+									)}
+								</div>
+							</article>
+						))}
+					</section>
 
-			<p>
+					<aside id="characters" className="characters" aria-labelledby="characters-title">
+						<h2 id="characters-title" className="label">
+							Characters
+						</h2>
+						{characters.map((c) => (
+							<figure key={c.slug} className="character">
+								{c.image && <img src={c.image} alt={c.title} width="280" height="280" />}
+								<figcaption>
+									<p className="name">{c.title}</p>
+									{(c.role || c.origin) && <p className="role">{[c.role, c.origin].filter(Boolean).join(' · ')}</p>}
+									<div className="story" dangerouslySetInnerHTML={{ __html: c.html }} />
+								</figcaption>
+							</figure>
+						))}
+					</aside>
+				</div>
+			</main>
+
+			<footer className="footer">
+				<span>Barkhalla Studios · Hamburg</span>
 				<a href={BARK_URL}>Edit in Bark</a>
-			</p>
-		</main>
+			</footer>
+		</div>
 	);
 }
