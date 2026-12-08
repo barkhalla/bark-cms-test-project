@@ -1,0 +1,16 @@
+{
+	"name": "bark-cms-test-project",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"build": "node build.mjs && bark build --base /admin --out dist/admin",
+		"cms": "bark dev --content src/content",
+		"check": "bark check --content src/content"
+	},
+	"dependencies": {
+		"yaml": "^2.9.1"
+	},
+	"devDependencies": {
+		"bark-cms": "file:vendor/bark-cms-0.1.0.tgz"
+	}
+}
