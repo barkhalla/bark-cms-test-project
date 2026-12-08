@@ -1,5 +1,5 @@
 ---
-title: Moin from Hamburg, my friend!
+title: Moin from Hamburg
 date: 2026-11-01
 draft: false
 ---
