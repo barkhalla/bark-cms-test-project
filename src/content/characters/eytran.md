@@ -1,6 +1,6 @@
 ---
 title: Eytran
-role: Nice Hero
+role: Hero
 image: /media/eytran.png
 ---
 He will save the world, eventually!
