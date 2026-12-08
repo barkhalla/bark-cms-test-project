@@ -1,24 +1,20 @@
-# Example site using Bark
+# Bark CMS test project
 
-This folder plays the role of **another project** (for example the Barkhalla website), the way it would look in its own repository.
+A small React site (Vite) whose content is edited with Bark at `/admin`.
 
 ```
-src/content/          the data: bark.config.yml + Markdown (Bark edits these)
-build.mjs             the site: reads src/content, writes dist/index.html (knows nothing about Bark)
-package.json          "bark-cms" as a dev dependency + the bark commands
+src/content/          bark.config.yml + Markdown (Bark edits these)
+src/content.js        reads them at build time; bodies → HTML → DOMPurify
+src/App.jsx           the page
+vendor/               Bark 0.1.0 packed with npm pack (bark-cms is private)
 ```
 
 ```bash
 npm install
-npm run cms      # edit src/content locally at http://localhost:5173
-npm run check    # validate the content (put this in CI)
-npm run build    # dist/ = the site, dist/admin = the CMS
+npm run dev      # the site, http://localhost:5173
+npm run cms      # Bark locally, no sign-in
+npm run build    # dist/ = site, dist/admin = CMS (+ Netlify function)
 ```
 
-In a real project, replace `"bark-cms": "file:../.."` with a pinned version:
-
-```json
-"bark-cms": "github:barkhalla/bark-cms#v0.2.1"
-```
-
-On Netlify, also set the GitHub variables from Bark's README (`GITHUB_REPO`, `GITHUB_CONTENT_DIR=src/content`, …) so the hosted CMS edits this repository.
+On Netlify set `GITHUB_REPO`, `GITHUB_CONTENT_DIR=src/content`, `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, `SESSION_SECRET`.
+Each save in Bark is a commit, so Netlify rebuilds and the site shows the change.

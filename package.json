@@ -3,14 +3,22 @@
 	"private": true,
 	"type": "module",
 	"scripts": {
-		"build": "node build.mjs && bark build --base /admin --out dist/admin",
+		"dev": "vite",
 		"cms": "bark dev --content src/content",
-		"check": "bark check --content src/content"
+		"build": "vite build && bark build --base /admin --out dist/admin",
+		"check": "bark check --content src/content",
+		"preview": "vite preview"
 	},
 	"dependencies": {
+		"dompurify": "^3.5.1",
+		"marked": "^18.4.1",
+		"react": "^19.3.1",
+		"react-dom": "^19.3.1",
 		"yaml": "^2.9.1"
 	},
 	"devDependencies": {
-		"bark-cms": "file:vendor/bark-cms-0.1.0.tgz"
+		"@vitejs/plugin-react": "^6.3.1",
+		"bark-cms": "file:vendor/bark-cms-0.1.0.tgz",
+		"vite": "^8.4.1"
 	}
 }
