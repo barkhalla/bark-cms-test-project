@@ -1,6 +1,6 @@
 ---
 title: Eytran
-role: Hero of the Saxons!
+role: Hero!
 image: /media/eytran.png
 ---
 He will save the world, eventually!
