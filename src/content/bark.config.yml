@@ -1,5 +1,7 @@
 site:
   live_reload: true
+  theme: soft
+  layout: panes
 # The contract between this site and Bark. Edit here or in Bark → Settings.
 media:
   folder: public/media
