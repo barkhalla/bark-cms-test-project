@@ -15,4 +15,5 @@ collections:
     fields:
       - { name: title, label: Name, type: string, required: true }
       - { name: role, label: Role, type: string }
+      - { name: image, label: Image path, type: string }
       - { name: body, label: Story, type: markdown }

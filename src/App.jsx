@@ -25,6 +25,7 @@ export default function App() {
 					<h3>
 						{c.title} {c.role && <small>— {c.role}</small>}
 					</h3>
+					{c.image && <img src={c.image} alt={c.title} width="128" height="128" style={{ imageRendering: 'pixelated' }} />}
 					<div dangerouslySetInnerHTML={{ __html: c.html }} />
 				</section>
 			))}
