@@ -1,6 +1,6 @@
 ---
 title: Eytran
-role: Wandering skald
+role: Nice Hero
 image: /media/eytran.png
 ---
-Collects stories from every port.
+He will be saving the world, eventually!
