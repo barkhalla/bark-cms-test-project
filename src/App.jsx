@@ -1,5 +1,8 @@
 import { posts, characters } from './content.js';
 
+// Deployed, Bark answers /admin on this same site. Locally it's its own server (npm run cms).
+const BARK_URL = import.meta.env.DEV ? 'http://localhost:5173' : '/admin';
+
 const page = { fontFamily: 'Georgia, serif', maxWidth: '40rem', margin: '3rem auto', padding: '0 1rem' };
 
 export default function App() {
@@ -27,7 +30,7 @@ export default function App() {
 			))}
 
 			<p>
-				<a href="/admin">Edit in Bark</a>
+				<a href={BARK_URL}>Edit in Bark</a>
 			</p>
 		</main>
 	);
