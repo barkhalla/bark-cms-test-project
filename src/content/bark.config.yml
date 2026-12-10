@@ -30,3 +30,10 @@ collections:
       - { name: role, label: Role, type: string }
       - { name: image, label: Portrait, type: image, preview: true }
       - { name: body, label: Story, type: markdown }
+
+  - name: songs
+    label: Songs
+    folder: songs
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: body, label: Body, type: markdown }
