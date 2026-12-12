@@ -1,13 +1,12 @@
 # Bark CMS test project
 
-A small React site (Vite) whose content is edited with Bark at `/admin`.
+A small React site (Vite) whose content is edited with Bark at `/admin`. Bark comes from its release tag (`github:barkhalla/bark-cms#v0.3.4` in package.json): to update, change the tag and run `npm install`.
 
 ```
 src/content/          bark.config.yml + Markdown (Bark edits these)
 src/content/public/   static files; Bark uploads images to public/media
 src/content.js        reads them at build time; bodies → HTML → DOMPurify
 src/App.jsx           the page
-vendor/               Bark 0.1.0 packed with npm pack (bark-cms is private)
 ```
 
 ```bash
